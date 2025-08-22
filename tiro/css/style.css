@@ -1,0 +1,120 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  background-image: url('../assets/images/background.jpg');
+  background-size: cover;
+  background-position: center;
+  font-family: 'Arial', sans-serif;
+  color: white;
+  text-align: center;
+}
+
+#game-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#game-area {
+  position: relative;
+  width: 800px;
+  height: 600px;
+  border: 2px solid #fff;
+  overflow: hidden;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+#player {
+  position: absolute;
+  bottom: 20px;
+  left: 380px;
+  width: 80px;
+  height: 100px;
+  background-image: url('../assets/images/player-plane.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+.enemy {
+  position: absolute;
+  width: 50px;
+  height: 40px;
+  background-image: url('../assets/images/monster.png'); /* Caminho da sua imagem */
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  top: 20px;
+}
+#danger-zone {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  background-color: rgba(255, 0, 0, 0.6);
+  z-index: 1;
+}
+
+.bullet {
+  position: absolute;
+  width: 5px;
+  height: 15px;
+  background-color: yellow;
+  border-radius: 50%;
+}
+
+#score-display {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  color: white;
+  font-size: 20px;
+}
+
+#level-display {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: white;
+  font-size: 20px;
+}
+
+#game-over, #game-won {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(0, 0, 0, 0.8);
+  padding: 20px;
+  border-radius: 10px;
+  display: none;
+  color: white;
+  font-size: 24px;
+}
+
+button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #45a049;
+}
+#danger-zone.blink {
+  animation: blink 0.5s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 0.3; }
+}
